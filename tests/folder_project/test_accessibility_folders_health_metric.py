@@ -28,9 +28,11 @@ class TestAccessibilityFoldersHealthMetrics:
         configuration_page.expect_locator_enabled(button_hm)
 
     @allure.story("Health metrics")
-    def test_tc_05_002_02(page, new_folder):
-        pass
-        # folder_name = new_folder
+    def test_tc_05_002_02(self,create_job, open_page):
+        folder_job = create_job(self.generator.generate_folder_name(), self.item_type.FOLDER)
+        configuration_page = open_page(BaseConfigurationPage,
+                                       self.endpoints.JOB_CONFIGURE_URL(folder_job))
+
         # """Метрики выпадающего списка из acceptance Criteria"""
         # metric = ["Child item with the given name", "Child item with worst health"]
         #
